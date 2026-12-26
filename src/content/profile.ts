@@ -15,7 +15,11 @@ export const profile = {
   siteTitle: "Uzair Khan — Full-Stack AI Engineer & Backend Developer",
   siteDescription:
     "Full-Stack AI Engineer and Backend Developer building secure REST APIs, caching layers, queue-based services, and multi-agent LLM applications.",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://uzairkhan.dev",
+  siteUrl:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://uzair.vercel.app"),
   rolePrefix: "I'm a",
   primaryRole: "Full-Stack AI Engineer",
   roleConnector: "&",
