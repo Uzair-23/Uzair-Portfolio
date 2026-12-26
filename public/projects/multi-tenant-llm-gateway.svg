@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <defs>
+    <pattern id="grid-gw" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" stroke="#E5E7EB" stroke-width="0.8"/>
+    </pattern>
+    <radialGradient id="fade-gw" cx="50%" cy="50%" r="65%">
+      <stop offset="55%" stop-color="#F8FAFC" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.9"/>
+    </radialGradient>
+    <marker id="arrow-gw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#374151"/>
+    </marker>
+    <marker id="arrow-gw-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2F5FC7"/>
+    </marker>
+  </defs>
+
+  <rect width="640" height="360" fill="#F8FAFC"/>
+  <rect width="640" height="360" fill="url(#grid-gw)"/>
+  <rect width="640" height="360" fill="url(#fade-gw)"/>
+
+  <!-- Title -->
+  <text x="320" y="52" text-anchor="middle" fill="#111827" font-family="Georgia, serif" font-style="italic" font-size="24">Multi-Tenant LLM API Gateway</text>
+  <text x="320" y="74" text-anchor="middle" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">Backend system design · 340 req/s @ p99 118ms</text>
+
+  <!-- Nginx EC2 -->
+  <rect x="44" y="132" width="118" height="76" rx="8" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.25"/>
+  <text x="103" y="160" text-anchor="middle" fill="#111827" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Nginx</text>
+  <text x="103" y="178" text-anchor="middle" fill="#6B7280" font-family="system-ui, sans-serif" font-size="10">AWS EC2</text>
+  <text x="103" y="194" text-anchor="middle" fill="#6B7280" font-family="system-ui, sans-serif" font-size="9">500 concurrent</text>
+
+  <line x1="162" y1="170" x2="212" y2="170" stroke="#374151" stroke-width="1.25" marker-end="url(#arrow-gw)"/>
+
+  <!-- 3x Dockerized Gateway -->
+  <rect x="230" y="114" width="184" height="88" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+  <rect x="223" y="121" width="184" height="88" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+  <rect x="216" y="128" width="184" height="88" rx="8" fill="#EFF6FF" stroke="#2F5FC7" stroke-width="1.5"/>
+  <text x="308" y="152" text-anchor="middle" fill="#2F5FC7" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700">3x Gateway Services</text>
+  <text x="308" y="170" text-anchor="middle" fill="#1F2937" font-family="system-ui, sans-serif" font-size="10">Node.js · Express · TS</text>
+  <text x="308" y="187" text-anchor="middle" fill="#4B5563" font-family="system-ui, sans-serif" font-size="9.5">JWT / API Key · RBAC · Isolation</text>
+  <text x="308" y="203" text-anchor="middle" fill="#6B7280" font-family="system-ui, sans-serif" font-size="9">87% Jest coverage</text>
+
+  <!-- Arrows to Groq & Gemini -->
+  <line x1="400" y1="154" x2="468" y2="146" stroke="#2F5FC7" stroke-width="1.25" marker-end="url(#arrow-gw-blue)"/>
+  <line x1="400" y1="186" x2="468" y2="194" stroke="#2F5FC7" stroke-width="1.25" marker-end="url(#arrow-gw-blue)"/>
+
+  <rect x="472" y="124" width="120" height="42" rx="8" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.25"/>
+  <text x="532" y="149" text-anchor="middle" fill="#111827" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Groq API</text>
+
+  <rect x="472" y="176" width="120" height="42" rx="8" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.25"/>
+  <text x="532" y="201" text-anchor="middle" fill="#111827" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Gemini</text>
+
+  <!-- Bottom Redis / MongoDB / BullMQ -->
+  <line x1="308" y1="216" x2="308" y2="254" stroke="#374151" stroke-width="1.25" marker-end="url(#arrow-gw)"/>
+  <rect x="128" y="258" width="192" height="50" rx="7" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.15"/>
+  <text x="224" y="279" text-anchor="middle" fill="#111827" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600">Redis (Rate Limit + Cache)</text>
+  <text x="224" y="295" text-anchor="middle" fill="#6B7280" font-family="system-ui, sans-serif" font-size="9.5">SHA-256 &lt;12ms · Circuit Breaker</text>
+
+  <rect x="336" y="258" width="176" height="50" rx="7" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.15"/>
+  <text x="424" y="279" text-anchor="middle" fill="#111827" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600">MongoDB + BullMQ</text>
+  <text x="424" y="295" text-anchor="middle" fill="#6B7280" font-family="system-ui, sans-serif" font-size="9.5">Tenants, usage &amp; async queues</text>
+</svg>
