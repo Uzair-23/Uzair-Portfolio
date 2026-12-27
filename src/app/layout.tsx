@@ -4,6 +4,7 @@ import "./globals.css";
 import { Providers } from "@/components/providers";
 import { FloatingDock } from "@/components/floating-dock";
 import { profile } from "@/content/profile";
+import { Analytics } from "@vercel/analytics/next";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -91,6 +92,7 @@ export default function RootLayout({
           {children}
           <FloatingDock />
         </Providers>
+        <Analytics />
       </body>
     </html>
   );
